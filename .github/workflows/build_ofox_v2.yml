@@ -1,9 +1,6 @@
 name: Build OrangeFox Recovery (veux/peux)
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
     inputs:
       fox_branch:
@@ -148,21 +145,15 @@ jobs:
             fi
           fi
 
+          # Fix UFFD GC check for custom kernel suffix "5.4.302-EscapeV-SUSFS"
           POST_PROCESS_PROPS="build/make/tools/post_process_props.py"
           if [ -f "$POST_PROCESS_PROPS" ]; then
-            python3 - <<'PY'
-from pathlib import Path
-
-path = Path("build/make/tools/post_process_props.py")
-text = path.read_text()
-old = 'enable_uffd_gc = should_enable_uffd_gc(kernel_version_file_for_uffd_gc)'
-if old in text:
-    path.write_text(text.replace(old, 'enable_uffd_gc = False'))
-    print("Patched post_process_props.py to disable UFFD GC for EscapeV")
-else:
-    print("post_process_props.py UFFD-GC branch already patched")
-PY
+            sed -i "s/enable_uffd_gc = should_enable_uffd_gc(kernel_version_file_for_uffd_gc)/enable_uffd_gc = False/g" "$POST_PROCESS_PROPS"
+            sed -i "s/def should_enable_uffd_gc(.*):/def should_enable_uffd_gc(*args, **kwargs): return False #/g" "$POST_PROCESS_PROPS" || true
+            echo "Patched $POST_PROCESS_PROPS for EscapeV UFFD GC"
           fi
+          mkdir -p out/soong/dexpreopt
+          echo "5.4.302" > out/soong/dexpreopt/kernel_version_for_uffd_gc.txt
 
           set +e
           source build/envsetup.sh
