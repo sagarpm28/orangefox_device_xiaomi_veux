@@ -59,7 +59,6 @@ BOARD_KERNEL_CMDLINE := \
     audit=0
 
 # Prebuilt kernel from sagarpm28/EscapeV-Kernel when present (CI fast path)
-PRODUCT_ENABLE_UFFD_GC := false
 ifneq ($(wildcard $(DEVICE_PATH)/prebuilt/Image),)
 TARGET_FORCE_PREBUILT_KERNEL := true
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image
