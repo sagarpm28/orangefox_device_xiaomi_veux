@@ -126,6 +126,10 @@ jobs:
           export FOX_MAINTAINER_PATCH_VERSION="$(date +%Y%m%d)"
           export OF_MAINTAINER="sagarpm28"
 
+          # TWRP 14's generated kernel include target references this path,
+          # even when the prebuilt EscapeV kernel is used.
+          mkdir -p kernel/xiaomi/veux
+
           # Some 16.1+ source snapshots lag behind the platform version
           # declared by device trees, causing CTS Make parsing to fail.
           CTS_RELEASES="cts/tests/tests/os/assets/platform_releases.txt"
