@@ -43,9 +43,14 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PACKAGES += \
     libion.recovery
 
-# Media Transfer Protocol
+# Media Transfer Protocol + Unlocked root ADB on boot (no touch required)
 PRODUCT_PROPERTY_OVERRIDES += \
-    vendor.usb.use_ffs_mtp=1
+    vendor.usb.use_ffs_mtp=1 \
+    ro.secure=0 \
+    ro.adb.secure=0 \
+    ro.debuggable=1 \
+    ro.force.debuggable=1 \
+    ro.recovery.usb.config=adb
 
 # Shipping API level
 PRODUCT_SHIPPING_API_LEVEL := 30

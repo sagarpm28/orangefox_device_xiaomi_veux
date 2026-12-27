@@ -20,11 +20,11 @@ on:
       build_target:
         description: "Build target"
         required: true
-        default: "vendorbootimage"
+        default: "bootimage"
         type: choice
         options:
-          - "vendorbootimage"
           - "bootimage"
+          - "vendorbootimage"
 
 jobs:
   build:

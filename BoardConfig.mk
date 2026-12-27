@@ -98,14 +98,10 @@ BOARD_USES_QCOM_HARDWARE := true
 BOARD_VENDOR := xiaomi
 TARGET_BOARD_PLATFORM := holi
 
-# Recovery
-BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
+# Recovery (HyperOS veux/peux keeps recovery ramdisk inside boot.img, NOT vendor_boot)
+BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := false
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_USERIMAGES_USE_F2FS := true
-
-ifeq ($(BOARD_BOOT_HEADER_VERSION),4)
-BOARD_INCLUDE_RECOVERY_RAMDISK_IN_VENDOR_BOOT := true
-endif
 
 # Security patch (matches veux_global vendor build.prop)
 BOOT_SECURITY_PATCH := 2024-12-01

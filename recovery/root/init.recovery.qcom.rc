@@ -41,6 +41,9 @@ on fs
 
 on boot
     start health-hal-2-1
+    setprop ro.adb.secure 0
+    setprop sys.usb.config adb
+    start adbd
 
 on property:ro.crypto.state=encrypted && property:ro.crypto.type=file
     install_keyring
