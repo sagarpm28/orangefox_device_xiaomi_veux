@@ -145,6 +145,9 @@ jobs:
             fi
           fi
 
+          find build/make -type f -exec grep -Il 'ro.dalvik.vm.enable_uffd_gc=default' {} + |
+            xargs -r sed -i 's/ro\.dalvik\.vm\.enable_uffd_gc=default/ro.dalvik.vm.enable_uffd_gc=false/g'
+
           set +e
           source build/envsetup.sh
           set -e
