@@ -123,7 +123,6 @@ jobs:
           export SKIP_KERNEL_SYNC=1
           export ALLOW_MISSING_DEPENDENCIES=true
           export BUILD_BROKEN_MISSING_REQUIRED_MODULES=true
-          export PRODUCT_ENABLE_UFFD_GC=false
           export FOX_MAINTAINER_PATCH_VERSION="$(date +%Y%m%d)"
           export OF_MAINTAINER="sagarpm28"
 
@@ -173,7 +172,7 @@ jobs:
           fi
 
           echo "Starting build: mka adbd $BUILD_TARGET"
-          mka -j"$(nproc)" PRODUCT_ENABLE_UFFD_GC=false adbd "$BUILD_TARGET"
+          mka -j"$(nproc)" adbd "$BUILD_TARGET"
 
           OUT_DIR="$FOX_DIR/out/target/product/veux"
           ls -lh "$OUT_DIR"/*.img "$OUT_DIR"/*.zip 2>/dev/null || true
