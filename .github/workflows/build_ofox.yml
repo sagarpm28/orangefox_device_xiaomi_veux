@@ -151,7 +151,7 @@ jobs:
           set -e
 
           # Pick lunch target compatible with fox_12.1 / fox_14.1 / fox_16.0
-          LUNCH_TARGET="twrp_veux-eng"
+          LUNCH_TARGET="twrp_veux-ap2a-eng"
           if [ -d build/release/aconfig ]; then
             for rel in bp1a ap4a ap3a ap2a; do
               if find build/release -maxdepth 3 -name "${rel}*" 2>/dev/null | grep -q .; then
