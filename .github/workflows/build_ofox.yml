@@ -145,8 +145,12 @@ jobs:
             fi
           fi
 
-          find build/make -type f -exec grep -Il 'ro.dalvik.vm.enable_uffd_gc=default' {} + |
-            xargs -r sed -i 's/ro\.dalvik\.vm\.enable_uffd_gc=default/ro.dalvik.vm.enable_uffd_gc=false/g'
+          UFFD_MATCHES=$(find build/make -type f -exec grep -Il 'ro.dalvik.vm.enable_uffd_gc=default' {} + 2>/dev/null || true)
+          if [ -n "$UFFD_MATCHES" ]; then
+            echo "$UFFD_MATCHES" | xargs -r sed -i 's/ro\.dalvik\.vm\.enable_uffd_gc=default/ro.dalvik.vm.enable_uffd_gc=false/g'
+          else
+            echo "No UFFD-GC source default match found"
+          fi
 
           set +e
           source build/envsetup.sh
