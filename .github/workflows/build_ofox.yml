@@ -117,7 +117,7 @@ jobs:
       - name: Build OrangeFox (${{ inputs.build_target }})
         shell: bash
         run: |
-          set -euo pipefail
+          set -eo pipefail
           cd "$FOX_DIR"
           export FOX_BUILD_DEVICE=veux
           export SKIP_KERNEL_SYNC=1
@@ -126,7 +126,9 @@ jobs:
           export FOX_MAINTAINER_PATCH_VERSION="$(date +%Y%m%d)"
           export OF_MAINTAINER="sagarpm28"
 
+          set +e
           source build/envsetup.sh
+          set -e
 
           # Pick lunch target compatible with fox_12.1 / fox_14.1 / fox_16.0
           LUNCH_TARGET="twrp_veux-eng"
@@ -141,7 +143,14 @@ jobs:
             done
           fi
           echo "Using lunch target: $LUNCH_TARGET"
+          set +e
           lunch "$LUNCH_TARGET"
+          LUNCH_RC=$?
+          set -e
+          if [ "$LUNCH_RC" -ne 0 ]; then
+            echo "ERROR: lunch $LUNCH_TARGET failed with code $LUNCH_RC"
+            exit "$LUNCH_RC"
+          fi
 
           echo "Starting build: mka adbd $BUILD_TARGET"
           mka -j"$(nproc)" adbd "$BUILD_TARGET"
