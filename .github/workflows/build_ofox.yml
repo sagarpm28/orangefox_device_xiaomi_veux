@@ -129,6 +129,10 @@ jobs:
           # TWRP 14's generated kernel include target references this path,
           # even when the prebuilt EscapeV kernel is used.
           mkdir -p kernel/xiaomi/veux
+          cat > kernel/xiaomi/veux/Makefile <<'EOF'
+          .PHONY: headers_install
+          headers_install: ; @:
+          EOF
 
           # Some 16.1+ source snapshots lag behind the platform version
           # declared by device trees, causing CTS Make parsing to fail.
