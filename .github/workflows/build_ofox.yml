@@ -126,6 +126,17 @@ jobs:
           export FOX_MAINTAINER_PATCH_VERSION="$(date +%Y%m%d)"
           export OF_MAINTAINER="sagarpm28"
 
+          # Some 16.1+ source snapshots lag behind the platform version
+          # declared by device trees, causing CTS Make parsing to fail.
+          CTS_RELEASES="cts/tests/tests/os/assets/platform_releases.txt"
+          if [ -f "$CTS_RELEASES" ]; then
+            PLATFORM_RELEASE="16.1.0"
+            if ! grep -Fxq "$PLATFORM_RELEASE" "$CTS_RELEASES"; then
+              echo "$PLATFORM_RELEASE" >> "$CTS_RELEASES"
+              echo "Added $PLATFORM_RELEASE to $CTS_RELEASES"
+            fi
+          fi
+
           set +e
           source build/envsetup.sh
           set -e
