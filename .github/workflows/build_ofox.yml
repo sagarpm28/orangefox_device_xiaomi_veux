@@ -145,11 +145,20 @@ jobs:
             fi
           fi
 
-          UFFD_MATCHES=$(find build/make build/core -type f -exec grep -Il 'ro.dalvik.vm.enable_uffd_gc=default' {} + 2>/dev/null || true)
-          if [ -n "$UFFD_MATCHES" ]; then
-            echo "$UFFD_MATCHES" | xargs -r sed -i 's/ro\.dalvik\.vm\.enable_uffd_gc=default/ro.dalvik.vm.enable_uffd_gc=false/g'
-          else
-            echo "No UFFD-GC source default match found"
+          POST_PROCESS_PROPS="build/make/tools/post_process_props.py"
+          if [ -f "$POST_PROCESS_PROPS" ]; then
+            python3 - <<'PY'
+from pathlib import Path
+
+path = Path("build/make/tools/post_process_props.py")
+text = path.read_text()
+old = 'enable_uffd_gc = should_enable_uffd_gc(kernel_version_file_for_uffd_gc)'
+if old in text:
+    path.write_text(text.replace(old, 'enable_uffd_gc = False'))
+    print("Patched post_process_props.py to disable UFFD GC for EscapeV")
+else:
+    print("post_process_props.py UFFD-GC branch already patched")
+PY
           fi
 
           set +e
