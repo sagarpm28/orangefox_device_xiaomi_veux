@@ -173,7 +173,7 @@ jobs:
           fi
 
           echo "Starting build: mka adbd $BUILD_TARGET"
-          mka -j"$(nproc)" adbd "$BUILD_TARGET"
+          mka -j"$(nproc)" PRODUCT_ENABLE_UFFD_GC=false adbd "$BUILD_TARGET"
 
           OUT_DIR="$FOX_DIR/out/target/product/veux"
           ls -lh "$OUT_DIR"/*.img "$OUT_DIR"/*.zip 2>/dev/null || true
