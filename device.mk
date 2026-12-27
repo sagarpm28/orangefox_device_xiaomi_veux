@@ -49,7 +49,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # Shipping API level
 PRODUCT_SHIPPING_API_LEVEL := 30
-ADDITIONAL_PRODUCT_PROPERTIES += ro.dalvik.vm.enable_uffd_gc=false
+PRODUCT_PRODUCT_PROPERTIES += ro.dalvik.vm.enable_uffd_gc=false
 
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
