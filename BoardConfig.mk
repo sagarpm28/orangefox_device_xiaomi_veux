@@ -99,6 +99,8 @@ BOARD_VENDOR := xiaomi
 TARGET_BOARD_PLATFORM := holi
 
 # Recovery (HyperOS veux/peux keeps recovery ramdisk inside boot.img, NOT vendor_boot)
+BOARD_USES_RECOVERY_AS_BOOT := true
+TARGET_NO_RECOVERY := true
 BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := false
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_USERIMAGES_USE_F2FS := true

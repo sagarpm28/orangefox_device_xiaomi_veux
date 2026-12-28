@@ -187,6 +187,11 @@ jobs:
           OUT_DIR="$FOX_DIR/out/target/product/veux"
           ls -lh "$OUT_DIR"/*.img "$OUT_DIR"/*.zip 2>/dev/null || true
 
+          # Sanity-check boot.img actually contains the OrangeFox recovery ramdisk (> 20 MB)
+          if [ "$BUILD_TARGET" = "bootimage" ] && [ -f "$OUT_DIR/boot.img" ]; then
+            python3 -c "import struct,sys; d=open(sys.argv[1],'rb').read(64); assert d[:8]==b'ANDROID!', f'Bad magic: {d[:8]!r}'; ksz,rsz,osver,hdrsz=struct.unpack_from('<IIII',d,8); hdrver=struct.unpack_from('<I',d,40)[0]; print(f'boot.img check: hdrver={hdrver} hdrsz={hdrsz} kernel={ksz} ramdisk={rsz} osver=0x{osver:08x}'); assert rsz>20000000, f'ERROR: ramdisk too small ({rsz} bytes) - OrangeFox NOT inside boot.img!'; print('OK: boot.img contains full recovery ramdisk (> 20 MB)!')" "$OUT_DIR/boot.img"
+          fi
+
           mkdir -p "$WORK_DIR/artifacts"
           for f in "$OUT_DIR/vendor_boot.img" "$OUT_DIR/boot.img" "$OUT_DIR"/OrangeFox*.zip; do
             if [ -f "$f" ]; then
